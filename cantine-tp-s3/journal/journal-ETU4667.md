@@ -14,8 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18| T1 |f2b3d87 | Ny Fitiavana a testé la page avec les donnees de test|Ny Fitiavana a relu le code et a approuvé |
-| | | | | |
+| 2026-12-18 14:46| T1 |f2b3d87 | Ny Fitiavana a testé la page avec les donnees de test|Ny Fitiavana a relu le code et a approuvé |
+| 2026-12-18 15:20|R1 et R2 | |Ny Fitiavana a testé la page avec les donnees de test | Ny Fitiavana a relu le code et a approuvé|
 | | | | | |
 
 ## Difficultés rencontrées
