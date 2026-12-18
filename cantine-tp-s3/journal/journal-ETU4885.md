@@ -4,7 +4,7 @@
 - **Nom et prénom** : RAZAFIMANDIMBY Ny Fitiavanarimanana
 - **Numéro d'étudiant** : ETU4885
 - **Rôle dans le binôme** : B
-- **Dépôt** : 
+- **Dépôt** : https://github.com/selisonmirado-hash/cantine-s3-RANDROSELISON-RAZAFIMANDIMBY
 - **Binôme** : RANDRO SELISON Mirado (ETU004667)
 
 ## Journal des tâches
