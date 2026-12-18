@@ -20,7 +20,6 @@ function afficher($pdo, $message, $type, $saisie, $dateJour)
         'dateJour' => $dateJour,
     ]);
 }
-
 // Vérifie si une date existe
 function dateExiste($date)
 {
@@ -45,7 +44,28 @@ function dateExiste($date)
     return checkdate((int)$mois, (int)$jour, (int)$annee);
 }
 
-// Page d'accueil
+// T5 
+function calculerMontant($couverts, $date_debut, $date_fin, $dateJour, $prix)
+{
+    $jours = (strtotime($date_fin) - strtotime($date_debut)) / 86400 + 1;
+    $repas = $couverts * $jours;
+    // R5 
+    $montant = $repas * $prix;
+    $ecart = (strtotime($date_debut) - strtotime($dateJour)) / 86400;
+    // 10 %
+    if ($ecart >= 2 && $ecart <= 4) {
+        $montant = $montant + intdiv($montant * 10, 100);
+    }
+    // R6 
+    if ($repas >= 100) {
+        $montant = $montant - intdiv($montant * 10, 100);
+    }
+    // R7 
+    $montant = intdiv($montant + 99, 100) * 100;
+    return $montant;
+}
+
+
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
 
@@ -78,7 +98,7 @@ Flight::route('POST /reserver', function () {
 
     $erreur = '';
 
-    // R1 
+    // R1
     if (strlen($client) < 1 || strlen($client) > 40) {
         $erreur = 'R1 : le nom doit compter de 1 à 40 caractères.';
     }
@@ -89,7 +109,7 @@ Flight::route('POST /reserver', function () {
         $erreur = 'R1 : ce menu n existe pas.';
     }
 
-    // R2 
+    // R2
     elseif (!dateExiste($date_debut) || !dateExiste($date_fin)) {
         $erreur = 'R2 : les dates sont invalides.';
     }
@@ -100,12 +120,12 @@ Flight::route('POST /reserver', function () {
         $erreur = 'R2 : la durée maximale est de 5 jours.';
     }
 
-    // R3 
+    // R3
     elseif ((strtotime($date_debut) - strtotime($dateJour)) / 86400 < 2) {
         $erreur = 'R3 : la réservation doit commencer au moins 2 jours après.';
     }
 
-    // R4 
+    // R4
     else {
 
         $jour = $date_debut;
@@ -119,7 +139,6 @@ Flight::route('POST /reserver', function () {
                 AND date_debut <= ?
                 AND date_fin >= ?
             ");
-
             $req->execute([$jour, $jour]);
 
             $total = (int)$req->fetchColumn();
@@ -133,13 +152,28 @@ Flight::route('POST /reserver', function () {
                 ->format('Y-m-d');
         }
     }
+
     if ($erreur != '') {
         afficher($pdo, $erreur, 'erreur', $saisie, $dateJour);
         return;
     }
+    // prix du menu
+    $req = $pdo->prepare('SELECT prix FROM menus WHERE code = ?');
+    $req->execute([$menu]);
+    $prix = (int)$req->fetchColumn();
+
+    // Calcul  R5, R6 et R7
+    $montant = calculerMontant(
+        (int)$couverts,
+        $date_debut,
+        $date_fin,
+        $dateJour,
+        $prix
+    );
+
     $sql = "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-            VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?)";
+            VALUES (?, ?, ?, ?, ?, ?, 'confirmee', ?)";
 
     $req = $pdo->prepare($sql);
 
@@ -149,10 +183,17 @@ Flight::route('POST /reserver', function () {
         $couverts,
         $date_debut,
         $date_fin,
+        $montant,
         $dateJour
     ]);
 
-    afficher($pdo, 'Réservation enregistrée.', 'succes', [], $dateJour);
+    afficher(
+        $pdo,
+        'Réservation enregistrée. Montant : ' . $montant . ' Ar',
+        'succes',
+        [],
+        $dateJour
+    );
 });
 
 Flight::start();

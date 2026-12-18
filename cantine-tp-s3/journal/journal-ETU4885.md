@@ -18,6 +18,7 @@
 
 |2026-12-21 15:01:00|6bad624|T4| 6bad624|Mirado et Ny Fitiavana ont testé la page avec les donnees de test et reponse reflexion (2) par Ny Fitiavana|Mirado et Ny Fitiavana 
 
+|2026-12-21 16:35:00||T5||Mirado a testé la page avec les donnees de test|Mirado a relu le code et a approuvé|
 
 
 ## Difficultés rencontrées
