@@ -90,7 +90,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 1. Les textes libres du navigateur sont faciles a contourner donc quelqu'un peut modifier le formulaire si on fait inspecter, seul le code php protege vraiment la base de donnee.
 2. 
-3. 
+3. Pour avoir toujours le meme resultat : le premier refus s'affiche seul. Sans ordre, la meme saisie pourrait donner un message different a chaque fois, ce qui est confus et impossible a tester.
 
 ### Niveau 2
 
