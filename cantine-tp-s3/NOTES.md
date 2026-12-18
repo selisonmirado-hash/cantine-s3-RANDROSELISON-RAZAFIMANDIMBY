@@ -82,6 +82,8 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
+Toutes les regles se trouvent dans index.php, car il n'y a pas d'instruction qui dit on doit structurer où 
+
 ---
 
 ## Réponses aux questions de réflexion
