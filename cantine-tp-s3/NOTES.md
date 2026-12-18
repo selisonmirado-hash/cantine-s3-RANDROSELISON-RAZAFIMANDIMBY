@@ -88,7 +88,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Les textes libres du navigateur sont faciles a contourner donc quelqu'un peut modifier le formulaire si on fait inspecter, seul le code php protege vraiment la base de donnee.
 2. 
 3. 
 
