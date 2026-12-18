@@ -4,8 +4,8 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RANDRO SELISON Mirado | ETU4667 | selisonmirado-hash|
+| Étudiant B |RAZAFIMANDIMBY Ny Fitiavanarimanana | ETU4885 | NyFitiavana|
 
 Adresse du dépôt public : 
 
