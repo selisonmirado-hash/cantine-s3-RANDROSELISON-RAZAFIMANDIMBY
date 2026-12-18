@@ -8,7 +8,7 @@ use App\Database;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
-// Affiche la page avec un message (sert à la réussite et aux erreurs)
+// Affiche la page avec un message
 function afficher($pdo, $message, $type, $saisie, $dateJour)
 {
     Flight::render('accueil', [
@@ -21,16 +21,19 @@ function afficher($pdo, $message, $type, $saisie, $dateJour)
     ]);
 }
 
-
+// Vérifie si une date existe
 function dateExiste($date)
 {
     if (strlen($date) != 10) {
         return false;
     }
+
     $morceaux = explode('-', $date);
+
     if (count($morceaux) != 3) {
         return false;
     }
+
     $annee = $morceaux[0];
     $mois = $morceaux[1];
     $jour = $morceaux[2];
@@ -38,16 +41,20 @@ function dateExiste($date)
     if (!ctype_digit($annee) || !ctype_digit($mois) || !ctype_digit($jour)) {
         return false;
     }
-    return checkdate((int) $mois, (int) $jour, (int) $annee);
+
+    return checkdate((int)$mois, (int)$jour, (int)$annee);
 }
 
-
+// Page d'accueil
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
+
     afficher($pdo, null, 'succes', [], '2026-03-02');
 });
 
+// Réservation
 Flight::route('POST /reserver', function () {
+
     $pdo = Database::connexion();
 
     $client = trim($_POST['client']);
@@ -71,29 +78,79 @@ Flight::route('POST /reserver', function () {
 
     $erreur = '';
 
+    // R1 
     if (strlen($client) < 1 || strlen($client) > 40) {
-        $erreur = 'R1 : le nom du client doit compter de 1 à 40 caractères.';
-    } elseif (!ctype_digit($couverts) || $couverts < 1 || $couverts > 50) {
-        $erreur = 'R1 : les couverts par jour doivent être un entier de 1 à 50.';
-    } elseif ($ligneMenu == false) {
-        $erreur = "R1 : ce menu n'existe pas.";
-    } elseif (!dateExiste($date_debut) || !dateExiste($date_fin)) {
-        $erreur = 'R2 : les dates doivent être au format AAAA-MM-JJ et exister.';
-    } elseif ($date_fin < $date_debut) {
-        $erreur = 'R2 : la date de fin ne peut pas être avant la date de début.';
-    } elseif ((strtotime($date_fin) - strtotime($date_debut)) / 86400 + 1 > 5) {
-        $erreur = 'R2 : la durée est de 5 jours au plus.';
+        $erreur = 'R1 : le nom doit compter de 1 à 40 caractères.';
+    }
+    elseif (!ctype_digit($couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
+        $erreur = 'R1 : les couverts doivent être entre 1 et 50.';
+    }
+    elseif ($ligneMenu == false) {
+        $erreur = 'R1 : ce menu n existe pas.';
+    }
+
+    // R2 
+    elseif (!dateExiste($date_debut) || !dateExiste($date_fin)) {
+        $erreur = 'R2 : les dates sont invalides.';
+    }
+    elseif ($date_fin < $date_debut) {
+        $erreur = 'R2 : la date de fin doit être après la date de début.';
+    }
+    elseif ((strtotime($date_fin) - strtotime($date_debut)) / 86400 + 1 > 5) {
+        $erreur = 'R2 : la durée maximale est de 5 jours.';
+    }
+
+    // R3 
+    elseif ((strtotime($date_debut) - strtotime($dateJour)) / 86400 < 2) {
+        $erreur = 'R3 : la réservation doit commencer au moins 2 jours après.';
+    }
+
+    // R4 
+    else {
+
+        $jour = $date_debut;
+
+        while ($jour <= $date_fin) {
+
+            $req = $pdo->prepare("
+                SELECT COALESCE(SUM(couverts), 0)
+                FROM reservations
+                WHERE statut = 'confirmee'
+                AND date_debut <= ?
+                AND date_fin >= ?
+            ");
+
+            $req->execute([$jour, $jour]);
+
+            $total = (int)$req->fetchColumn();
+
+            if ($total + (int)$couverts > 120) {
+                $erreur = 'R4 : capacité maximale de 120 couverts dépassée le ' . $jour;
+                break;
+            }
+            $jour = (new DateTimeImmutable($jour))
+                ->modify('+1 day')
+                ->format('Y-m-d');
+        }
     }
     if ($erreur != '') {
         afficher($pdo, $erreur, 'erreur', $saisie, $dateJour);
         return;
     }
-
     $sql = "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
             VALUES (?, ?, ?, ?, ?, 0, 'confirmee', ?)";
+
     $req = $pdo->prepare($sql);
-    $req->execute([$client, $menu, $couverts, $date_debut, $date_fin, $dateJour]);
+
+    $req->execute([
+        $client,
+        $menu,
+        $couverts,
+        $date_debut,
+        $date_fin,
+        $dateJour
+    ]);
 
     afficher($pdo, 'Réservation enregistrée.', 'succes', [], $dateJour);
 });
