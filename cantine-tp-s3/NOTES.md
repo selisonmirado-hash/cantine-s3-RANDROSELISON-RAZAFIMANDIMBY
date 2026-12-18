@@ -89,7 +89,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ### Niveau 1
 
 1. 
-2. 
+2. Si on oubliait cette condition, les reservations annulees seraient aussi comptees dans la disponibilite. Mme Hanta pourrait alors croire que la cantine est complete alors qu'il reste des places disponibles. Cela pourrait entrainer des refus de reservations inutiles
 3. 
 
 ### Niveau 2

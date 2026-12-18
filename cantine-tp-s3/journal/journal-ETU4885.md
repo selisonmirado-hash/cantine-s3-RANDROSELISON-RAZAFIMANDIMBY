@@ -13,8 +13,12 @@
 |---|---|---|---|---|
 | 2026-12-21 14:05 | Clone du dépôt, `composer install`, `php bin/init-db.php`, page affichée | d5edf43 | Page d'accueil affichée | par Ny Fitiavana |
 
-|2026-12-21 14:16:05|journal|2fa431a|journal fait|par Ny Fitiavana|
-|2026-12-21 15:40|T3| |Mirado a testé la page avec les donnees de test|Mirado a relu le code et a approuvé|
+|2026-12-21 14:16:00|journal|2fa431a|journal fait|par Ny Fitiavana|
+|2026-12-21 15:40|T3| 7fbb424 |Mirado a testé la page avec les donnees de test|Mirado a relu le code et a approuvé|
+
+|2026-12-21 15:01:00|T4| |Mirado et Ny Fitiavana ont testé la page avec les donnees de test|Mirado et Ny Fitiavana 
+
+
 
 ## Difficultés rencontrées
 
